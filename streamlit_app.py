@@ -10,7 +10,7 @@ st.set_page_config(
 )
 
 ## API CONFIGURATION
-API_URL = "http://127.0.0.1:8000/api/travel"
+API_URL = "https://tripmate-ai-a-multi-agent-travel-planner-q929.onrender.com/api/travel"
 
 ## SESSION STATE
 if "thread_id" not in st.session_state:
