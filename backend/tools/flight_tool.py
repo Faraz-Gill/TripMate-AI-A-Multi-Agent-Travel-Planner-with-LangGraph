@@ -15,7 +15,7 @@ API_KEY = os.getenv("AVIATIONSSTACK_API_KEY")
 
 # Default origin when user says only destination, e.g. "Japan trip"
 # Change this if your default location is not Bangladesh/Dhaka.
-DEFAULT_ORIGIN_IATA = os.getenv("DEFAULT_ORIGIN_IATA", "DAC")
+DEFAULT_ORIGIN_IATA = os.getenv("DEFAULT_ORIGIN_IATA", "FSD")
 
 
 BASE_URL = "https://api.aviationstack.com/v1/flights"
