@@ -4,7 +4,7 @@ import uuid
 
 ## PAGE CONFIGURATION
 st.set_page_config(
-    page_title="TripMate AI",
+    page_title="TripMate-AI A Multi Agent Travel Planner with LangGraph",
     page_icon="✈️",
     layout="wide"
 )
