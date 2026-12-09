@@ -55,7 +55,7 @@ TripMate_AI/
 │       └── tavily_tool.py
 │
 ├── streamlit_app.py
-├──dockerfile
+├── dockerfile
 ├── .env
 ├── .gitignore
 ├── requirements.txt
