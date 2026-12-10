@@ -39,6 +39,7 @@ with st.sidebar:
 
     st.write("🧠 LangGraph")
     st.write("📊 LangSmith")
+    st.write("🔥 Logfire")
     st.write("⚡ Groq")
     st.write("🔎 Tavily")
     st.write("✈️ AviationStack Flights")
