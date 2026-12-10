@@ -12,5 +12,6 @@ requests==2.34.2
 airportsdata==20261126
 pycountry==26.2.16
 fastapi==0.136.3
+logfire[fastapi,system-metrics,psycopg]
 uvicorn==0.48.0
 streamlit==1.68.0

@@ -1,5 +1,6 @@
 import traceback
 import uvicorn
+import logfire
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -11,6 +12,18 @@ app = FastAPI(
     description="LangGraph Multi-Agent Travel Planner API",
     version="1.0.0"
 )
+
+# Configure Logfire
+logfire.configure(
+    service_name="tripmate-ai-backend",
+    environment="production"
+)
+
+# monitor system level resource
+logfire.instrument_system_metrics()
+
+# Instrument FastAPI
+logfire.instrument_fastapi(app)
 
 # Request model
 class TravelRequest(BaseModel):
@@ -41,9 +54,20 @@ async def travel_planner(request_data: TravelRequest):
                 detail="Message cannot be empty."
             )
 
-        result = run_travel_agent(
-            user_input=user_message,
-            thread_id=request_data.thread_id
+        # Track travel agent execution
+        with logfire.span(
+            "TripMate Travel Agent Execution",
+            thread_id = request_data.thread_id):
+
+            result = run_travel_agent(
+                user_input=user_message,
+                thread_id=request_data.thread_id
+            )
+
+        logfire.info(
+            "Travel plan generated successfully",
+            thread_id=result["thread_id"],
+            llm_calls=result["llm_calls"]
         )
 
         return {
@@ -60,6 +84,10 @@ async def travel_planner(request_data: TravelRequest):
         raise
 
     except Exception as e:
+        logfire.exception(
+            "Travel planning failed"
+        )
+
         print("ERROR:", e)
         traceback.print_exc()
 
@@ -77,6 +105,15 @@ async def health_check():
         "message": "TripMate AI API is running"
     }
 
+@app.get("/logfire-test")
+async def logfire_test():
+
+    logfire.info("TripMate AI Logfire test successful")
+
+    return {
+        "status": "success",
+        "message": "Logfire test event sent"
+    }
 
 if __name__ == "__main__":
     uvicorn.run(
